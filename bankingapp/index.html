@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bank App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Arewa Community Bank Of Nigeria</h1>
+
+    <!-- Register Section -->
+    <div id="register-section">
+      <h3>Register</h3>
+      <input type="text" id="regUsername" placeholder="Username" />
+      <input type="email" id="regEmail" placeholder="Email" />
+      <input type="password" id="regPassword" placeholder="Password" />
+      <input type="password" id="regConfirmPassword" placeholder="Confirm Password" />
+      <label>
+        <input type="checkbox" onclick="togglePassword('regPassword', 'regConfirmPassword')"> Show Password
+      </label>
+      <button onclick="register()">Register</button>
+    </div>
+
+    <!-- Login Section -->
+    <div id="login-section">
+      <h3>Login</h3>
+      <input type="text" id="loginUsername" placeholder="Username" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+      <label>
+        <input type="checkbox"
+        class="check" onclick="togglePassword('loginPassword')"> Show Password
+      </label>
+      <button onclick="login()">Login</button>
+      <p style="margin-top: 10px;">
+        <a href="#" onclick="showResetSection()">Forgot Password?</a>
+      </p>
+    </div>
+
+    <!-- Reset Password Section -->
+    <div id="reset-section" style="display:none;">
+      <h3>Reset Password</h3>
+      <input type="text" id="resetUsername" placeholder="Username" />
+      <input type="email" id="resetEmail" placeholder="Registered Email" />
+      <input type="password" id="newPassword" placeholder="New Password" />
+      <input type="password" id="confirmNewPassword" placeholder="Confirm New Password" />
+      <label>
+        <input type="checkbox" onclick="togglePassword('newPassword', 'confirmNewPassword')"> Show Password
+      </label>
+      <button onclick="resetPassword()">Reset</button>
+      <button onclick="cancelReset()">Cancel</button>
+    </div>
+
+    <!-- Bank Section -->
+    <div id="bank-section" style="display:none;">
+      <h3>Welcome, <span id="userDisplay"></span></h3>
+      <p>Balance: ₦<span id="balance">0.00</span></p>
+
+      <div class="actions">
+        <input type="number" id="amount" placeholder="Amount" />
+        <button onclick="deposit()">Deposit</button>
+        <button onclick="withdraw()">Withdraw</button>
+      </div>
+
+      <h4>Transaction History</h4>
+      <ul id="transactions"></ul>
+
+      <button onclick="exportCSV()">Export CSV</button>
+      <button onclick="exportPDF()">Export PDF</button>
+      <button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+      <button onclick="deleteAccount()">Delete Account</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Admin Section -->
+    <div id="admin-section" style="display:none;">
+      <h3>Admin Dashboard</h3>
+
+      <h4>Registered Users</h4>
+      <ul id="userList"></ul>
+
+      <h4>Support Messages</h4>
+      <ul id="supportMessagesList" style="max-height: 200px; overflow-y: auto; text-align: left;"></ul>
+
+      <button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Customer Support Section -->
+    <div id="support-section" style="margin-top: 30px;">
+      <h3>Contact Customer Support</h3>
+      <input type="text" id="supportName" placeholder="Your Name" />
+      <input type="email" id="supportEmail" placeholder="Your Email" />
+      <textarea id="supportMessage" rows="4" placeholder="Type your issue here..." style="width:100%; padding:10px; border-radius:10px;"></textarea>
+      <button onclick="submitSupport()">Submit</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

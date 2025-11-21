@@ -1,0 +1,211 @@
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #e0eafc, #cfdef3);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Main Container */
+.container {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+/* Headings */
+.container h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #03055d;
+  font-size: 38px;
+  border-radius: 40px;
+}
+
+.container h3 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.container h4 {
+  font-size: 1.1rem;
+  margin: 15px 0 10px;
+}
+
+/* Input Fields & Textareas */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #222;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px #9ecbff;
+}
+
+.check{
+  cursor: pointer;
+}
+
+/* Buttons */
+button {
+  background-color: #2d89ef;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 1rem;
+  margin: 6px 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #1b61c1;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 14px rgba(45, 137, 239, 0.25);
+}
+
+/* Checkbox Labels */
+label {
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  margin-bottom: 10px;
+}
+
+label input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+/* Transaction History */
+#transactions {
+  list-style: none;
+  text-align: left;
+  max-height: 120px;
+  overflow-y: auto;
+  padding: 0;
+  margin: 10px 0;
+}
+
+#transactions li {
+  background: rgba(255, 255, 255, 0.8);
+  margin-bottom: 6px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+/* Admin user list */
+#userList {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+  text-align: left;
+}
+
+#userList li {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#userList button {
+  background-color: crimson;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+/* Admin support messages */
+#supportMessagesList li {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  margin: 6px 0;
+  padding: 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Support Section */
+#support-section h3 {
+  margin-top: 25px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+  .container {
+    padding: 20px 15px;
+  }
+
+  button {
+    width: 100%;
+    margin: 8px 0;
+  }
+}
+
+/* Dark Mode Styles */
+body.dark {
+  background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+  color: #eee;
+}
+
+body.dark .container {
+  background: rgba(40, 40, 40, 0.85);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+body.dark input,
+body.dark textarea,
+body.dark button {
+  background: rgba(60, 60, 60, 0.95);
+  color: #eee;
+}
+
+body.dark #transactions li,
+body.dark #userList li,
+body.dark #supportMessagesList li {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+body.dark button:hover {
+  background-color: #3578e5;
+}
